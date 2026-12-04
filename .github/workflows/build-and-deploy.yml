@@ -1,0 +1,71 @@
+name: Build APK & Deploy Site
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack Android Project
+        run: |
+          echo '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' | base64 -d | tar -xzf -
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/index.html
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: schedule-9b-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  deploy-pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
